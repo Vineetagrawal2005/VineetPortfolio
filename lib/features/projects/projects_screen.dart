@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../content/portfolio_content.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/widgets/glass.dart';
+import '../../core/widgets/motion.dart';
 import '../../core/widgets/page_scroll.dart';
 import '../../core/widgets/tilt_card.dart';
 import '../../routing/app_router.dart';
@@ -31,7 +33,8 @@ class ProjectsScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              GlassPanel(
+              FadeSlideIn(
+                child: GlassPanel(
                 padding: const EdgeInsets.all(24),
                 accentGlow: accent,
                 child: Column(
@@ -65,21 +68,27 @@ class ProjectsScreen extends StatelessWidget {
                   ],
                 ),
               ),
+              ),
               const SizedBox(height: 24),
               Wrap(
                 spacing: gap,
                 runSpacing: gap,
                 children: [
-                  for (final proj in projects)
-                    SizedBox(
-                      width: cardW,
-                      height: cols == 1 ? 280 : 340,
-                      child: _ProjectImageCard(project: proj, role: role),
+                  for (int i = 0; i < projects.length; i++)
+                    FadeSlideIn(
+                      delay: Duration(milliseconds: 70 + i * 65),
+                      child: SizedBox(
+                        width: cardW,
+                        height: cols == 1 ? 280 : 340,
+                        child: _ProjectImageCard(project: projects[i], role: role),
+                      ),
                     ),
                 ],
               ),
               const SizedBox(height: 24),
-              GlassPanel(
+              FadeSlideIn(
+                delay: Duration(milliseconds: 140 + projects.length * 65),
+                child: GlassPanel(
                 padding: const EdgeInsets.all(24),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -100,6 +109,7 @@ class ProjectsScreen extends StatelessWidget {
                     ),
                   ],
                 ),
+              ),
               ),
             ],
           );
@@ -218,16 +228,70 @@ class _ProjectImageCardState extends State<_ProjectImageCard> {
                 Positioned(
                   top: 16,
                   right: 16,
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 180),
-                    width: 36,
-                    height: 36,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: _hover ? accent : Colors.black.withValues(alpha: 0.32),
-                      border: Border.all(color: Colors.white.withValues(alpha: 0.28)),
-                    ),
-                    child: const Icon(Icons.north_east, color: Colors.white, size: 16),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (widget.role == PortfolioRole.threeD) ...[
+                        Container(
+                          width: 36,
+                          height: 36,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Colors.black.withValues(alpha: 0.36),
+                            border: Border.all(color: Colors.white.withValues(alpha: 0.28)),
+                          ),
+                          child: Icon(
+                            (widget.project.videoUrl?.isNotEmpty ?? false)
+                                ? Icons.play_arrow_rounded
+                                : Icons.photo_library_outlined,
+                            color: Colors.white,
+                            size: 18,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                      ] else if (widget.project.githubUrl != null &&
+                          widget.project.githubUrl!.isNotEmpty) ...[
+                        Tooltip(
+                          message: 'Open GitHub repository',
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(999),
+                            onTap: () async {
+                              final uri = Uri.tryParse(widget.project.githubUrl!);
+                              if (uri == null) return;
+                              try {
+                                await launchUrl(
+                                  uri,
+                                  mode: LaunchMode.externalApplication,
+                                  webOnlyWindowName: '_blank',
+                                );
+                              } catch (_) {}
+                            },
+                            child: Container(
+                              width: 36,
+                              height: 36,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: Colors.black.withValues(alpha: 0.36),
+                                border: Border.all(color: Colors.white.withValues(alpha: 0.28)),
+                              ),
+                              child: const Icon(Icons.code_rounded, color: Colors.white, size: 16),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                      ],
+                      AnimatedContainer(
+                        duration: const Duration(milliseconds: 180),
+                        width: 36,
+                        height: 36,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: _hover ? accent : Colors.black.withValues(alpha: 0.32),
+                          border: Border.all(color: Colors.white.withValues(alpha: 0.28)),
+                        ),
+                        child: const Icon(Icons.north_east, color: Colors.white, size: 16),
+                      ),
+                    ],
                   ),
                 ),
               ],

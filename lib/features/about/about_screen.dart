@@ -6,6 +6,7 @@ import '../../content/portfolio_content.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/widgets/app_buttons.dart';
 import '../../core/widgets/glass.dart';
+import '../../core/widgets/motion.dart';
 import '../../core/widgets/page_scroll.dart';
 import '../../routing/app_router.dart';
 
@@ -31,9 +32,9 @@ class AboutScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                intro,
+                FadeSlideIn(child: intro),
                 const SizedBox(height: 20),
-                cards,
+                FadeSlideIn(delay: const Duration(milliseconds: 90), child: cards),
               ],
             );
           }
@@ -41,9 +42,9 @@ class AboutScreen extends StatelessWidget {
           return Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(flex: 5, child: intro),
+              Expanded(flex: 5, child: FadeSlideIn(child: intro)),
               const SizedBox(width: 24),
-              Expanded(flex: 6, child: cards),
+              Expanded(flex: 6, child: FadeSlideIn(delay: const Duration(milliseconds: 90), child: cards)),
             ],
           );
         },

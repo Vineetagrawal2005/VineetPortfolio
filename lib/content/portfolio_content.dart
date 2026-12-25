@@ -282,6 +282,11 @@ class ProjectItem {
     required this.approach,
     required this.inside,
     required this.visualKind,
+    this.githubUrl,
+    this.demoUrl,
+    this.apkUrl,
+    this.mediaAssets = const [],
+    this.videoUrl,
   });
 
   final String id;
@@ -294,6 +299,11 @@ class ProjectItem {
   final String approach;
   final String inside;
   final ProjectVisualKind visualKind;
+  final String? githubUrl; // Flutter & ECE repo URL (leave null for 3D)
+  final String? demoUrl; // Live deployed demo URL (Flutter)
+  final String? apkUrl; // Direct APK download URL (Flutter)
+  final List<String> mediaAssets; // Photo assets for 3D showcase gallery
+  final String? videoUrl; // Demonstration video URL (3D)
 }
 
 enum ProjectVisualKind { pocketPlanner, signalBench, orbitalStudy }
@@ -308,7 +318,7 @@ class PortfolioContent {
       heroTitle: 'Flutter Developer',
       heroIntro: 'I build mobile interfaces that feel clear, fast, and easy to use.',
       heroImageAsset: null, // TODO: replace (hero + blurred background)
-      resumeUrl: null, // TODO: replace
+      resumeUrl: 'https://yourportfolio.com/resume/flutter.pdf', // TODO: replace
       aboutFilesLine: 'A small set of Flutter files showing interface ideas and mobile UI work.',
       experienceIntro: 'A quick look at the work and interests behind my Flutter projects.',
       certificatesIntro: 'Courses and credentials that support my Flutter learning.',
@@ -374,7 +384,7 @@ class PortfolioContent {
       heroTitle: 'ECE Engineer',
       heroIntro: 'I explore how circuits, signals, and embedded systems work together.',
       heroImageAsset: null, // TODO: replace
-      resumeUrl: null, // TODO: replace
+      resumeUrl: 'https://yourportfolio.com/resume/ece.pdf', // TODO: replace
       aboutFilesLine: 'A small set of ECE files showing circuits, signals, and embedded explorations.',
       experienceIntro: 'A quick look at the work and interests behind my ECE projects.',
       certificatesIntro: 'Courses and credentials that support my ECE learning.',
@@ -421,7 +431,7 @@ class PortfolioContent {
       heroTitle: '3D Designer',
       heroIntro: 'I turn ideas into 3D forms through modeling, materials, and lighting.',
       heroImageAsset: null, // TODO: replace
-      resumeUrl: null, // TODO: replace
+      resumeUrl: 'https://yourportfolio.com/resume/3d-design.pdf', // TODO: replace
       aboutFilesLine: 'A small set of 3D files showing form, materials, and lighting studies.',
       experienceIntro: 'A quick look at the work and interests behind my 3D projects.',
       certificatesIntro: 'Courses and credentials that support my 3D learning.',
@@ -477,6 +487,9 @@ class PortfolioContent {
       approach: 'Start with the daily view, then separate adding, prioritizing, and completing a task into small, reusable interactions.',
       inside: 'Task list, planner view, and reusable Flutter UI patterns.',
       visualKind: ProjectVisualKind.pocketPlanner,
+      githubUrl: 'https://github.com/yourname/pocket-planner', // TODO: replace
+      demoUrl: 'https://yourportfolio.com/demos/pocket-planner', // TODO: replace with live deployed demo URL
+      apkUrl: 'https://yourportfolio.com/downloads/pocket-planner.apk', // TODO: replace with APK download URL
     ),
     ProjectItem(
       id: 'signal-bench',
@@ -489,6 +502,7 @@ class PortfolioContent {
       approach: 'Organize the display around a waveform, an input configuration, and a compact readout for key measurements.',
       inside: 'Signal display concept, circuit notes, and capture workflow.',
       visualKind: ProjectVisualKind.signalBench,
+      githubUrl: 'https://github.com/yourname/signal-bench', // TODO: replace
     ),
     ProjectItem(
       id: 'orbital-study',
@@ -501,6 +515,8 @@ class PortfolioContent {
       approach: 'Block out the silhouette first, then test matte and polished finishes under the same light setup.',
       inside: 'Modeling studies, material tests, and final presentation views.',
       visualKind: ProjectVisualKind.orbitalStudy,
+      mediaAssets: [], // TODO: add local image paths e.g. 'assets/images/orbital_1.png'
+      videoUrl: 'https://yourportfolio.com/demos/orbital-study.mp4', // TODO: replace with demonstration video URL
     ),
   ];
 

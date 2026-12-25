@@ -66,20 +66,36 @@ CustomTransitionPage<void> _page(GoRouterState state, Widget child) {
   return CustomTransitionPage<void>(
     key: state.pageKey,
     child: child,
-    transitionDuration: const Duration(milliseconds: 380),
-    reverseTransitionDuration: const Duration(milliseconds: 120),
+    transitionDuration: const Duration(milliseconds: 420),
+    reverseTransitionDuration: const Duration(milliseconds: 160),
     transitionsBuilder: (context, animation, secondary, child) {
       final reduce = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
       if (reduce) return FadeTransition(opacity: animation, child: child);
-      // 4.0000: old fades out 120ms, new fades in 260ms rising 16px, no visible overlap.
-      final fadeIn = CurvedAnimation(parent: animation, curve: const Interval(0.25, 1.0, curve: Curves.easeOutCubic));
-      final slideIn = Tween<Offset>(begin: const Offset(0, 0.04), end: Offset.zero).animate(CurvedAnimation(parent: animation, curve: const Interval(0.25, 1.0, curve: Curves.easeOutCubic)));
-      final fadeOut = Tween<double>(begin: 1.0, end: 0.0).animate(CurvedAnimation(parent: secondary, curve: const Interval(0.0, 0.6, curve: Curves.easeOut)));
+
+      final enterCurve = CurvedAnimation(
+        parent: animation,
+        curve: const Interval(0.18, 1.0, curve: Curves.easeOutQuart),
+      );
+      final slideIn = Tween<Offset>(
+        begin: const Offset(0, 0.03),
+        end: Offset.zero,
+      ).animate(enterCurve);
+      final scaleIn = Tween<double>(begin: 0.985, end: 1.0).animate(enterCurve);
+      final fadeOut = Tween<double>(begin: 1.0, end: 0.0).animate(
+        CurvedAnimation(
+          parent: secondary,
+          curve: const Interval(0.0, 0.55, curve: Curves.easeOutCubic),
+        ),
+      );
+
       return FadeTransition(
         opacity: fadeOut,
         child: FadeTransition(
-          opacity: fadeIn,
-          child: SlideTransition(position: slideIn, child: child),
+          opacity: enterCurve,
+          child: SlideTransition(
+            position: slideIn,
+            child: ScaleTransition(scale: scaleIn, child: child),
+          ),
         ),
       );
     },

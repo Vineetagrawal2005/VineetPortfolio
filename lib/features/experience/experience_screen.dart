@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import '../../content/portfolio_content.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/widgets/glass.dart';
+import '../../core/widgets/motion.dart';
 import '../../core/widgets/page_scroll.dart';
 import '../../core/widgets/tilt_card.dart';
 import '../../routing/app_router.dart';
@@ -61,11 +62,14 @@ class ExperienceScreen extends StatelessWidget {
               ),
               const SizedBox(height: 28),
               for (int i = 0; i < content.focusItems.length; i++)
-                _TimelineItem(
-                  item: content.focusItems[i],
-                  accent: accent,
-                  isLast: i == content.focusItems.length - 1,
-                  onTap: () => context.go('/${role.slug}/projects'),
+                FadeSlideIn(
+                  delay: Duration(milliseconds: 80 + i * 75),
+                  child: _TimelineItem(
+                    item: content.focusItems[i],
+                    accent: accent,
+                    isLast: i == content.focusItems.length - 1,
+                    onTap: () => context.go('/${role.slug}/projects'),
+                  ),
                 ),
               const SizedBox(height: 16),
               GlassPanel(

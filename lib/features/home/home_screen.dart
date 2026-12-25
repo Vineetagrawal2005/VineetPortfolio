@@ -7,6 +7,7 @@ import '../../content/portfolio_content.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/widgets/app_buttons.dart';
 import '../../core/widgets/glass.dart';
+import '../../core/widgets/motion.dart';
 import '../../core/widgets/page_scroll.dart';
 import '../../core/widgets/role_3d_stage.dart';
 import '../../core/widgets/tilt_card.dart';
@@ -106,58 +107,63 @@ class _HomeScreenState extends State<HomeScreen> {
                 ],
               ),
               SizedBox(height: gap),
-              _RoleStrip(currentRole: role, onSelect: _goTo),
+              FadeSlideIn(
+                delay: const Duration(milliseconds: 80),
+                child: _RoleStrip(currentRole: role, onSelect: _goTo),
+              ),
               SizedBox(height: gap),
-              if (isMobile)
-                Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    _MiniCard(
-                      title: 'Open my project files',
-                      eyebrow: '01 / PROJECT CABINET',
-                      meta: '${projects.length.toString().padLeft(2, '0')} FILE${projects.length == 1 ? '' : 'S'}',
-                      button: 'Browse projects ↗',
-                      onTap: () => context.go('/${role.slug}/projects'),
-                    ),
-                    const SizedBox(height: 16),
-                    _MiniCard(
-                      title: 'Beyond the work',
-                      eyebrow: '02 / BACKGROUND',
-                      meta: role.label,
-                      button: 'Experience ↗',
-                      onTap: () => context.go('/${role.slug}/experience'),
-                      secondaryLabel: 'Certificates ↗',
-                      onSecondary: () => context.go('/${role.slug}/certificates'),
-                    ),
-                  ],
-                )
-              else
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: _MiniCard(
-                        title: 'Open my project files',
-                        eyebrow: '01 / PROJECT CABINET',
-                        meta: '${projects.length.toString().padLeft(2, '0')} FILE${projects.length == 1 ? '' : 'S'}',
-                        button: 'Browse projects ↗',
-                        onTap: () => context.go('/${role.slug}/projects'),
+              FadeSlideIn(
+                delay: const Duration(milliseconds: 150),
+                child: isMobile
+                    ? Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          _MiniCard(
+                            title: 'Open my project files',
+                            eyebrow: '01 / PROJECT CABINET',
+                            meta: '${projects.length.toString().padLeft(2, '0')} FILE${projects.length == 1 ? '' : 'S'}',
+                            button: 'Browse projects ↗',
+                            onTap: () => context.go('/${role.slug}/projects'),
+                          ),
+                          const SizedBox(height: 16),
+                          _MiniCard(
+                            title: 'Beyond the work',
+                            eyebrow: '02 / BACKGROUND',
+                            meta: role.label,
+                            button: 'Experience ↗',
+                            onTap: () => context.go('/${role.slug}/experience'),
+                            secondaryLabel: 'Certificates ↗',
+                            onSecondary: () => context.go('/${role.slug}/certificates'),
+                          ),
+                        ],
+                      )
+                    : Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: _MiniCard(
+                              title: 'Open my project files',
+                              eyebrow: '01 / PROJECT CABINET',
+                              meta: '${projects.length.toString().padLeft(2, '0')} FILE${projects.length == 1 ? '' : 'S'}',
+                              button: 'Browse projects ↗',
+                              onTap: () => context.go('/${role.slug}/projects'),
+                            ),
+                          ),
+                          const SizedBox(width: 24),
+                          Expanded(
+                            child: _MiniCard(
+                              title: 'Beyond the work',
+                              eyebrow: '02 / BACKGROUND',
+                              meta: role.label,
+                              button: 'Experience ↗',
+                              onTap: () => context.go('/${role.slug}/experience'),
+                              secondaryLabel: 'Certificates ↗',
+                              onSecondary: () => context.go('/${role.slug}/certificates'),
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-                    const SizedBox(width: 24),
-                    Expanded(
-                      child: _MiniCard(
-                        title: 'Beyond the work',
-                        eyebrow: '02 / BACKGROUND',
-                        meta: role.label,
-                        button: 'Experience ↗',
-                        onTap: () => context.go('/${role.slug}/experience'),
-                        secondaryLabel: 'Certificates ↗',
-                        onSecondary: () => context.go('/${role.slug}/certificates'),
-                      ),
-                    ),
-                  ],
-                ),
+              ),
               const SizedBox(height: 16),
             ],
           );

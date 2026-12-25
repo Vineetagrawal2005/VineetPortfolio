@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../content/portfolio_content.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/widgets/glass.dart';
+import '../../core/widgets/motion.dart';
 import '../../core/widgets/page_scroll.dart';
 import '../../routing/app_router.dart';
 
@@ -57,7 +58,10 @@ class SkillsScreen extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               for (int i = 0; i < content.skillGroups.length; i++) ...[
-                _SkillGroupCard(group: content.skillGroups[i], accent: accent),
+                FadeSlideIn(
+                  delay: Duration(milliseconds: 70 + i * 70),
+                  child: _SkillGroupCard(group: content.skillGroups[i], accent: accent),
+                ),
                 if (i != content.skillGroups.length - 1) const SizedBox(height: 16),
               ],
             ],
@@ -68,7 +72,7 @@ class SkillsScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                intro,
+                FadeSlideIn(child: intro),
                 const SizedBox(height: 20),
                 cards,
               ],
@@ -78,7 +82,7 @@ class SkillsScreen extends StatelessWidget {
           return Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(flex: 4, child: intro),
+              Expanded(flex: 4, child: FadeSlideIn(child: intro)),
               const SizedBox(width: 24),
               Expanded(flex: 6, child: cards),
             ],

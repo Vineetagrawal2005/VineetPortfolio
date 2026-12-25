@@ -9,6 +9,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/widgets/app_buttons.dart';
 import '../../core/widgets/glass.dart';
+import '../../core/widgets/motion.dart';
 import '../../core/widgets/page_scroll.dart';
 import '../../core/widgets/tilt_card.dart';
 import '../../routing/app_router.dart';
@@ -63,7 +64,7 @@ class _ShareScreenState extends State<ShareScreen> {
       if (SiteContent.portfolioUrl.isNotEmpty)
         ('Portfolio', SiteContent.portfolioUrl, Icons.public_rounded),
       if (activeResumeUrl.isNotEmpty)
-        ('Resume', activeResumeUrl, Icons.description_outlined),
+        ('${role.label} Resume', activeResumeUrl, Icons.description_outlined),
     ];
 
     final socialOptions = <(String, String, IconData)>[
@@ -90,9 +91,9 @@ class _ShareScreenState extends State<ShareScreen> {
           final sideBySide = w >= 760;
 
           final portfolioCard = _InteractiveQrCard(
-            eyebrow: 'QR 01 / PORTFOLIO & RESUME',
+            eyebrow: 'QR 01 / ${role.label.toUpperCase()} RESUME & SITE',
             title: 'Website & Resume',
-            subtitle: 'Tap a button below to generate a direct scannable QR code.',
+            subtitle: 'Tap Portfolio or ${role.label} Resume below. Switching role updates the resume QR.',
             options: portfolioOptions,
             selectedIndex: safePortfolioIdx,
             onSelect: (i) => setState(() => _portfolioIndex = i),
@@ -147,8 +148,23 @@ class _ShareScreenState extends State<ShareScreen> {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      'Switch between links on either card to generate an instant, direct-open QR code.',
+                      'Switch roles to get the matching resume QR, or pick any social profile for a direct QR code.',
                       style: TextStyle(fontSize: 15.5, height: 1.6, color: p.secondary),
+                    ),
+                    const SizedBox(height: 16),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final r in PortfolioRole.values)
+                          _OptionPill(
+                            label: r.label,
+                            icon: Icons.badge_outlined,
+                            selected: r == role,
+                            accent: roleThemes[r]!.accent,
+                            onTap: () => context.go('/${r.slug}/share'),
+                          ),
+                      ],
                     ),
                   ],
                 ),
@@ -158,18 +174,18 @@ class _ShareScreenState extends State<ShareScreen> {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(child: portfolioCard),
+                    Expanded(child: FadeSlideIn(delay: const Duration(milliseconds: 70), child: portfolioCard)),
                     const SizedBox(width: 24),
-                    Expanded(child: socialCard),
+                    Expanded(child: FadeSlideIn(delay: const Duration(milliseconds: 140), child: socialCard)),
                   ],
                 )
               else
                 Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    portfolioCard,
+                    FadeSlideIn(delay: const Duration(milliseconds: 70), child: portfolioCard),
                     const SizedBox(height: 20),
-                    socialCard,
+                    FadeSlideIn(delay: const Duration(milliseconds: 140), child: socialCard),
                   ],
                 ),
             ],

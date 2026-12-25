@@ -4,6 +4,7 @@ import '../../content/portfolio_content.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/widgets/app_buttons.dart';
 import '../../core/widgets/glass.dart';
+import '../../core/widgets/motion.dart';
 import '../../core/widgets/page_scroll.dart';
 import '../../core/widgets/tilt_card.dart';
 import '../../routing/app_router.dart';
@@ -101,8 +102,11 @@ class CertificatesScreen extends StatelessWidget {
                   spacing: gap,
                   runSpacing: gap,
                   children: [
-                    for (final cert in certs)
-                      SizedBox(width: cardW, child: _CertThumb(cert: cert, role: role)),
+                    for (int i = 0; i < certs.length; i++)
+                      FadeSlideIn(
+                        delay: Duration(milliseconds: 70 + i * 65),
+                        child: SizedBox(width: cardW, child: _CertThumb(cert: certs[i], role: role)),
+                      ),
                   ],
                 ),
             ],
