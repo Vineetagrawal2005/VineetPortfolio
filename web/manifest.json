@@ -1,11 +1,11 @@
 {
-    "name": "vineetportfolio",
-    "short_name": "vineetportfolio",
+    "name": "Vineet Agrawal Portfolio",
+    "short_name": "Vineet Portfolio",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Vineet Agrawal's portfolio.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
