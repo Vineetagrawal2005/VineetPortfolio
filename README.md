@@ -1,19 +1,36 @@
-# Portfolio (Flutter Web + FastAPI)
+# Vineet Agrawal — Multi-Role Portfolio (Flutter + FastAPI)
 
-Responsive portfolio built with Flutter Web and a small FastAPI backend for contact queries.
+A responsive, cross-platform portfolio built with **Flutter** (Web & Android) and a **FastAPI** backend, designed to showcase work across three distinct tracks: **SDE / Flutter**, **ECE**, and **3D Design**.
 
-## Run frontend
+🔗 **Live Demo:** https://vineetagrawal2005.github.io/VineetPortfolio/
+
+## Key Features
+- **Multi-Role Switching (`SDE` / `ECE` / `3D`):** Dynamic `/:role` routing with role-specific accent themes, projects, skills, experience, and certificates.
+- **Responsive & Cross-Platform:** Adapts across desktop, tablet, and mobile screens (Web + Android APK), with light/dark mode support.
+- **Contact Form with Draft Persistence:** Saves form drafts locally with Hive (`hive_ce`) and submits queries to a FastAPI backend.
+- **Built-in QR Sharing:** Generates a shareable QR code (`qr_flutter`) for quick portfolio access.
+- **Backend Protection:** FastAPI service with Pydantic validation, honeypot spam filtering, SlowAPI rate limiting, CORS restrictions, and Google Sheets integration for storing queries.
+
+## Tech Stack
+- **Frontend:** Flutter, Dart, `go_router`, `flutter_riverpod`, `hive_ce`, `http`, `qr_flutter`, `url_launcher`
+- **Backend:** Python, FastAPI, Pydantic, SlowAPI, Google Sheets API (`gspread` / service account)
+- **Hosting:** GitHub Pages (Frontend) & Render (Backend)
+
+## Running Locally
+
+### Frontend
 ```bash
 flutter pub get
 flutter run -d chrome --dart-define=API_URL=http://localhost:8000
 ```
 
-Build:
+Build for Web / Android:
 ```bash
-flutter build web --dart-define=API_URL=https://your-api-domain.example
+flutter build web --dart-define=API_URL=https://vineetportfolio.onrender.com
+flutter build apk --dart-define=API_URL=https://vineetportfolio.onrender.com
 ```
 
-## Run backend
+### Backend
 ```bash
 cd backend
 python -m venv .venv
@@ -23,25 +40,9 @@ copy .env.example .env
 uvicorn app.main:app --reload --port 8000
 ```
 
-## Google Sheet setup
-1. Create a Google Sheet.
-2. In Google Cloud, enable **Google Sheets API** and **Google Drive API**.
-3. Create a **Service Account** JSON key.
-4. Share the Sheet with the service account email (Editor).
-5. Set `backend/.env`:
-   - `GOOGLE_SHEETS_SPREADSHEET_ID` = ID from Sheet URL.
-   - `GOOGLE_SHEETS_WORKSHEET` = tab name (default `Queries`).
-   - `GOOGLE_SERVICE_ACCOUNT_JSON` = full service account JSON (single line).
-   - `ALLOWED_ORIGINS` = frontend origin(s), comma-separated.
-   - `RATE_LIMIT` = e.g. `5/minute`.
-
-The backend appends rows as RAW values and sanitizes formula-leading characters.
-
-## Content / placeholders
-- Edit all personal content in `lib/content/portfolio_content.dart` (marked `// TODO: replace`).
-- Placeholder identity: `YOUR NAME` / `YN`. No invented employers/dates/certificates/links.
-- Missing resume/verify links show disabled “Coming soon”.
-- Put role hero/background image assets in `assets/images/` and set `heroImageAsset` per role in `portfolio_content.dart` (same image used for sharp hero and blurred background).
-
-## Routes
-`/:role` (`flutter|ece|3d`) with `/projects`, `/projects/:id`, `/experience`, `/certificates`, `/certificates/:id`, `/contact`, `/contact/sent`.
+### Environment Variables (`backend/.env`)
+- `GOOGLE_SHEETS_SPREADSHEET_ID` — Target Google Sheet ID
+- `GOOGLE_SHEETS_WORKSHEET` — Worksheet tab name (default: `Queries`)
+- `GOOGLE_SERVICE_ACCOUNT_JSON` — Service account JSON credentials
+- `ALLOWED_ORIGINS` — Comma-separated allowed frontend origins
+- `RATE_LIMIT` — Request rate limit (e.g., `5/minute`)
