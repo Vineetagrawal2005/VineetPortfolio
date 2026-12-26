@@ -13,7 +13,7 @@ import '../../core/widgets/page_scroll.dart';
 import '../../core/widgets/tilt_card.dart';
 import '../../routing/app_router.dart';
 
-const _apiUrl = String.fromEnvironment('API_URL', defaultValue: 'http://localhost:8000');
+const _apiUrl = String.fromEnvironment('API_URL', defaultValue: 'https://vineetportfolio.onrender.com');
 
 class ContactScreen extends StatefulWidget {
   const ContactScreen({super.key});
