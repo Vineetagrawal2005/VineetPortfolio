@@ -1,3 +1,5 @@
+import logging
+
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, EmailStr, Field, field_validator
@@ -48,5 +50,6 @@ def create_query(payload: QueryPayload, request: Request) -> dict[str, bool]:
     except RuntimeError as e:
         raise HTTPException(status_code=503, detail='The message service is not configured yet. Please try again later.') from e
     except Exception:
+        logging.exception('Could not save query')
         raise HTTPException(status_code=500, detail='Could not save your message. Please try again.')
     return {'ok': True}

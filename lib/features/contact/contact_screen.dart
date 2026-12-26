@@ -78,7 +78,7 @@ class _ContactScreenState extends State<ContactScreen> {
               'website': _honeypot.text,
             }),
           )
-          .timeout(const Duration(seconds: 8));
+          .timeout(const Duration(seconds: 90));
 
       if (res.statusCode >= 200 && res.statusCode < 300) {
         await AppStorage.clearDraft();
