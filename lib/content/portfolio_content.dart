@@ -108,32 +108,33 @@ class SkillGroup {
 
 class SiteContent {
   SiteContent._();
-  static const name = 'YOUR NAME'; // TODO: replace
-  static const initials = 'YN'; // TODO: replace
+  static const name = 'Vineet Agrawal'; 
+  static const initials = 'VA'; 
   static const portfolioIndex = '/ PORTFOLIO INDEX';
-  static const footerLeft = 'YN / PORTFOLIO'; // TODO: replace
+  static const footerLeft = 'VA / PORTFOLIO'; 
   static const footerRightDesktop = 'DESIGN × ENGINEERING  /  FIELD INDEX';
   static const footerRightMobile = 'DESIGN × ENGINEERING';
 
-  // Portfolio & Resume URLs for the QR Share page. // TODO: replace
-  static const portfolioUrl = 'https://yourportfolio.com';
-  static const resumeUrl = 'https://yourportfolio.com/resume.pdf';
+  // Portfolio & Resume URLs for the QR Share page. 
+  static const portfolioUrl = 'https://vineetagrawal2005.github.io/VineetPortfolio/';
+  static const resumeUrl = 'https://vineetagrawal2005.github.io/VineetPortfolio/resumes/Vineet_SDE_Resume.pdf';
 
-  // Social links (hide if empty). // TODO: replace
+  // Social links (hide if empty).
   static const githubUrl = 'https://github.com/Vineetagrawal2005';
-  static const linkedinUrl = 'https://linkedin.com/in/yourname';
-  static const instagramUrl = 'https://instagram.com/yourname';
+  static const linkedinUrl = 'https://www.linkedin.com/in/vineet-agrawal-012487334/';
+  static const instagramUrl = 'https://www.instagram.com/vineetagrawal2005/';
 
-  // About Myself page content. // TODO: replace
+  // About Myself page content. 
   static const about = AboutContent(
-    headline: 'Builder across code, circuits & 3D form.',
-    bio:
-        'I’m a multidisciplinary creator who loves turning ideas into tactile, memorable experiences — whether that’s a fast Flutter app, a clean embedded prototype, or a sculpted 3D render.',
-    secondaryBio:
-        'I believe great work sits right at the intersection of engineering precision and visual clarity. Every project is an opportunity to simplify complexity and craft something people enjoy using.',
-    location: 'India', // TODO: replace
-    availability: 'Open to internships & collaborations', // TODO: replace
-    education: 'B.Tech in Electronics & Communication Engineering', // TODO: replace
+headline: 'Builder across code, circuits & 3D form.',
+bio: 'I’m a third-year ECE student at IIIT Naya Raipur who builds Flutter apps, '
+    'works with embedded systems and FPGA design, and creates 3D models in Blender.',
+secondaryBio: 'I’m currently a Software Development Engineer Intern at CloseKart. '
+    'I like projects where software and hardware meet, such as VOLTRA, '
+    'an EV battery safety prototype built by a team of three.',
+location: 'Raipur, India',
+availability: 'Open to internships & collaborations',
+education: 'B.Tech in ECE, IIIT Naya Raipur (expected April 2028)',
     highlights: [
       ('03', 'Core disciplines'),
       ('10+', 'Tools & frameworks'),
@@ -187,9 +188,9 @@ class SiteContent {
     'Freelance work',
     'General question',
     'Other',
-  ]; // TODO: replace
+  ]; 
   static const requestSentTitle = 'Connection request confirmation';
-  static const requestSentBody = 'Your message was received. I’ll reply by email.'; // TODO: replace
+  static const requestSentBody = 'Your message was received. I’ll reply by email.'; 
   static const requestSentPanelTitle = 'Request sent';
   static const requestSentPanelBody = 'Thanks for reaching out.';
 }
@@ -218,8 +219,8 @@ class RoleContent {
   final String heroTags;
   final String heroTitle;
   final String heroIntro;
-  final String? heroImageAsset; // TODO: replace per role (same for hero + background)
-  final String? resumeUrl; // TODO: replace
+  final String? heroImageAsset; 
+  final String? resumeUrl; 
   final String aboutFilesLine;
   final String experienceIntro;
   final String certificatesIntro;
@@ -266,8 +267,8 @@ class CertificateSlot {
   final String date;
   final String about;
   final String whatILearned;
-  final String? verifyUrl; // TODO: replace
-  final String? imageAsset; // TODO: replace
+  final String? verifyUrl; 
+  final String? imageAsset; 
 }
 
 class ProjectItem {
@@ -317,44 +318,45 @@ class PortfolioContent {
       heroTags: 'DART / MOBILE UI',
       heroTitle: 'Flutter Developer',
       heroIntro: 'I build mobile interfaces that feel clear, fast, and easy to use.',
-      heroImageAsset: null, // TODO: replace (hero + blurred background)
-      resumeUrl: 'https://yourportfolio.com/resume/flutter.pdf', // TODO: replace
+      heroImageAsset: null, 
+      resumeUrl: 'https://vineetagrawal2005.github.io/VineetPortfolio/resumes/Vineet_SDE_Resume.pdf', 
       aboutFilesLine: 'A small set of Flutter files showing interface ideas and mobile UI work.',
-      experienceIntro: 'A quick look at the work and interests behind my Flutter projects.',
+      experienceIntro: 'Software Development Engineer Intern at CloseKart Private Limited '
+    '(remote), October 2026 to present.',
       certificatesIntro: 'Courses and credentials that support my Flutter learning.',
       portfolioNote: 'This portfolio is organised by role, so each section shows only Flutter work.',
       skillsIntro: 'The tools I use to build clear, reliable mobile apps.',
       skillGroups: [
-        SkillGroup(
-          title: 'Flutter',
-          icon: Icons.phone_iphone_outlined,
-          items: [
-            SkillItem(name: 'Flutter'),
-          ],
-        ),
-        SkillGroup(
-          title: 'State management',
-          icon: Icons.account_tree_outlined,
-          items: [
-            SkillItem(name: 'Provider (state management)'),
-          ],
-        ),
-        SkillGroup(
-          title: 'Local storage',
-          icon: Icons.inventory_2_outlined,
-          items: [
-            SkillItem(name: 'Hive (local storage)'),
-          ],
-        ),
-        SkillGroup(
-          title: 'Backend',
-          icon: Icons.cloud_outlined,
-          items: [
-            SkillItem(name: 'Firebase and RESTful APIs (backend)'),
-          ],
-        ),
+  SkillGroup(title: 'Flutter & UI', icon: Icons.phone_iphone_outlined, items: [
+    SkillItem(name: 'Flutter'),
+    SkillItem(name: 'Dart'),
+    SkillItem(name: 'Material 3'),
+    SkillItem(name: 'Hero animations'),
+    SkillItem(name: 'Custom theming'),
+  ]),
+  SkillGroup(title: 'State & navigation', icon: Icons.account_tree_outlined, items: [
+    SkillItem(name: 'Provider'),
+    SkillItem(name: 'Riverpod'),
+    SkillItem(name: 'go_router'),
+  ]),
+  SkillGroup(title: 'Data & storage', icon: Icons.inventory_2_outlined, items: [
+    SkillItem(name: 'Hive'),
+    SkillItem(name: 'MySQL'),
+  ]),
+  SkillGroup(title: 'Backend', icon: Icons.cloud_outlined, items: [
+    SkillItem(name: 'Firebase Auth'),
+    SkillItem(name: 'Firestore'),
+    SkillItem(name: 'Realtime Database'),
+    SkillItem(name: 'REST APIs'),
+    SkillItem(name: 'FastAPI'),
+  ]),
+        SkillGroup(title: 'Programming languages', icon: Icons.code_outlined, items: [
+  SkillItem(name: 'Python'),
+  SkillItem(name: 'C'),
+  SkillItem(name: 'C++'),
+]),
       ],
-      tools: ['Flutter', 'Dart', 'Riverpod', 'go_router', 'Hive', 'Firebase', 'Git', 'VS Code', 'Figma', 'Postman'],
+      tools: ['Git', 'GitHub', 'VS Code', 'Android Studio', 'Figma', 'Postman'],
       focusItems: [
         FocusItem(
           category: 'ROLE FOCUS / 01',
@@ -364,44 +366,112 @@ class PortfolioContent {
         ),
       ],
       certificateSlots: [
-        CertificateSlot(
-          id: 'flutter-dart',
-          fileNumber: '01',
-          title: 'Flutter & Dart',
-          issuer: 'Add issuer',
-          date: 'Add completion date',
-          about: 'Add a short description of this certificate.',
-          whatILearned: 'Add what you learned.',
-          verifyUrl: null,
-          imageAsset: null,
-        ),
+         CertificateSlot(
+    id: 'flutter-dart',
+    fileNumber: '01',
+    title: 'The Complete Flutter Development Bootcamp with Dart',
+    issuer: 'Udemy',
+    date: '18 Jan 2026',
+    about: 'A 29-hour course by Dr. Angela Yu on app development with Flutter.',
+    whatILearned: 'Dart, widgets and layouts, state management, APIs and Firebase.',
+    verifyUrl: 'https://ude.my/UC-fd66d76b-7f38-4047-b758-9ff63ac3f38c',
+    imageAsset: 'assets/images/certificates/flutter.png',
+  ),
+  CertificateSlot(
+    id: 'ml-az',
+    fileNumber: '02',
+    title: 'Machine Learning A-Z: AI, Python & R',
+    issuer: 'Udemy',
+    date: '27 Jun 2025',
+    about: 'A 43-hour course on machine learning methods.',
+    whatILearned: 'Data preparation, regression, classification, clustering and basic deep learning.',
+    verifyUrl: 'https://ude.my/UC-641663f8-3c34-43ed-a2a9-598f9542333e',
+    imageAsset: 'assets/images/certificates/ml.jpg',
+  ),
+  CertificateSlot(
+    id: 'cpp',
+    fileNumber: '03',
+    title: 'C++ Course: Learn the Essentials',
+    issuer: 'Scaler Topics',
+    date: '24 May 2025',
+    about: '91 video tutorials, 14 modules and 14 challenges.',
+    whatILearned: 'C++ fundamentals and problem solving.',
+    verifyUrl: null,
+    imageAsset: 'assets/images/certificates/cpp.png',
+  ),
+  CertificateSlot(
+    id: 'python',
+    fileNumber: '04',
+    title: 'Python Course for Beginners: Mastering the Essentials',
+    issuer: 'Scaler Topics',
+    date: '28 Dec 2024',
+    about: '121 video tutorials, 16 modules and 10 challenges.',
+    whatILearned: 'Python fundamentals.',
+    verifyUrl: null,
+    imageAsset: 'assets/images/certificates/python.png',
+  ),
+    CertificateSlot(
+    id: 'c-tutorial',
+    fileNumber: '05',
+    title: 'C Tutorial Module',
+    issuer: 'Scaler Topics',
+    date: '',
+    about: 'Certificate of excellence for completing the C tutorial.',
+    whatILearned: 'C fundamentals.',
+    verifyUrl: null,
+    imageAsset: 'assets/images/certificates/c.png',
+  ),
+  CertificateSlot(
+    id: 'omnikon',
+    fileNumber: '06',
+    title: 'Omnikon National Hackathon 2026',
+    issuer: 'Omnikon (via Unstop)',
+    date: '2026',
+    about: 'Certificate of participation in a national hackathon.',
+    whatILearned: 'Working on a problem statement under hackathon conditions.',
+    verifyUrl: null,
+    imageAsset: 'assets/images/certificates/omnikon.png',
+  ),
+  CertificateSlot(
+    id: 'prompt-coding',
+    fileNumber: '07',
+    title: 'Prompt Coding',
+    issuer: 'IIIT Naya Raipur',
+    date: '',
+    about: 'Participated as part of Team Smashers.',
+    whatILearned: 'Using prompts to work through coding problems.',
+    verifyUrl: null,
+    imageAsset: 'assets/images/certificates/prompt_coding.png',
+  ),
       ],
-      aboutRoleLine: 'Flutter developer with about 6 months of hands-on experience building mobile apps.',
+      aboutRoleLine: 'Flutter developer and SDE intern building apps with Provider, Hive, Firebase and REST APIs.',
     ),
     PortfolioRole.ece: RoleContent(
       role: PortfolioRole.ece,
       heroTags: 'EMBEDDED / SIGNALS',
       heroTitle: 'ECE Engineer',
       heroIntro: 'I explore how circuits, signals, and embedded systems work together.',
-      heroImageAsset: null, // TODO: replace
-      resumeUrl: 'https://yourportfolio.com/resume/ece.pdf', // TODO: replace
+      heroImageAsset: null, 
+      resumeUrl: 'https://vineetagrawal2005.github.io/VineetPortfolio/resumes/Vineet_ECE_Resume.pdf', 
       aboutFilesLine: 'A small set of ECE files showing circuits, signals, and embedded explorations.',
       experienceIntro: 'A quick look at the work and interests behind my ECE projects.',
       certificatesIntro: 'Courses and credentials that support my ECE learning.',
       portfolioNote: 'This portfolio is organised by role, so each section shows only ECE work.',
-      skillsIntro: 'Core ECE areas I work with across circuits, sensors, and signals.', // TODO: replace
+      skillsIntro: 'VLSI, FPGA and embedded tools I have worked with.',
       skillGroups: [
-        SkillGroup(
-          title: 'ECE fundamentals',
-          icon: Icons.memory_outlined,
-          items: [
-            SkillItem(name: 'Circuit fundamentals'),
-            SkillItem(name: 'Sensor workflows'),
-            SkillItem(name: 'Signal visualization'),
-          ],
-        ),
+  SkillGroup(title: 'VLSI & FPGA', icon: Icons.memory_outlined, items: [
+    SkillItem(name: 'Verilog HDL'),
+    SkillItem(name: 'Xilinx Vivado'),
+    SkillItem(name: 'ZedBoard (Zynq-7000)'),
+    SkillItem(name: 'Cadence Virtuoso'),
+  ]),
+  SkillGroup(title: 'Embedded & IoT', icon: Icons.sensors_outlined, items: [
+    SkillItem(name: 'ESP32'),
+    SkillItem(name: 'SPI, UART, PWM'),
+    SkillItem(name: 'Sensor interfacing'),
+  ]),
       ],
-      tools: ['ESP32', 'Arduino', 'C / C++', 'MATLAB', 'Proteus', 'KiCad', 'Multimeter', 'Oscilloscope', 'UART/I2C', 'IoT'],
+      tools: ['Vivado', 'Cadence Virtuoso', 'ESP32', 'Arduino IDE', 'Keil', 'MATLAB', 'Simulink', 'OrCAD', 'Cisco Packet Tracer'],
       focusItems: [
         FocusItem(
           category: 'ROLE FOCUS / 01',
@@ -411,45 +481,73 @@ class PortfolioContent {
         ),
       ],
       certificateSlots: [
-        CertificateSlot(
-          id: 'embedded-systems',
-          fileNumber: '01',
-          title: 'Embedded systems',
-          issuer: 'Add issuer',
-          date: 'Add completion date',
-          about: 'Add a short description of this certificate.',
-          whatILearned: 'Add what you learned.',
-          verifyUrl: null,
-          imageAsset: null,
-        ),
+         CertificateSlot(
+    id: 'make-in-silicon',
+    fileNumber: '01',
+    title: 'Make in Silicon Research Forum',
+    issuer: 'IIIT Naya Raipur',
+    date: '13–15 Nov 2026',
+    about: 'Presented team research: Comparative FPGA Design of 16-bit and 32-bit Multicycle RISC Processors.',
+    whatILearned: 'Processor design in Verilog and presenting research.',
+    verifyUrl: null,
+    imageAsset: 'assets/images/certificates/make_in_silicon.jpeg',
+  ),
+  CertificateSlot(
+    id: 'matlab-fundamentals',
+    fileNumber: '02',
+    title: 'MATLAB Fundamentals',
+    issuer: 'MathWorks',
+    date: '17 Jan 2025',
+    about: 'Self-paced training course, 100% completed.',
+    whatILearned: 'Core MATLAB programming, data analysis and plotting.',
+    verifyUrl: null,
+    imageAsset: 'assets/images/certificates/matlab_fundamentals.png',
+  ),
+  CertificateSlot(
+    id: 'matlab-onramp',
+    fileNumber: '03',
+    title: 'MATLAB Onramp',
+    issuer: 'MathWorks',
+    date: '22 Jan 2025',
+    about: 'Introductory self-paced course, 100% completed.',
+    whatILearned: 'MATLAB basics: variables, arrays and plots.',
+    verifyUrl: null,
+    imageAsset: 'assets/images/certificates/matlab_onramp.png',
+  ),
+  CertificateSlot(
+    id: 'c-tutorial',
+    fileNumber: '04',
+    title: 'C Tutorial Module',
+    issuer: 'Scaler Topics',
+    date: '',
+    about: 'Certificate of excellence for completing the C tutorial.',
+    whatILearned: 'C fundamentals.',
+    verifyUrl: null,
+    imageAsset: 'assets/images/certificates/c.png',
+  ),
       ],
-      aboutRoleLine: 'TODO: replace with ECE role line.', // TODO: replace
+      aboutRoleLine: 'ECE student working on Verilog/FPGA design, ESP32 systems and MATLAB/Simulink modelling.',
     ),
     PortfolioRole.threeD: RoleContent(
       role: PortfolioRole.threeD,
       heroTags: 'MODELING / LIGHTING',
       heroTitle: '3D Designer',
       heroIntro: 'I turn ideas into 3D forms through modeling, materials, and lighting.',
-      heroImageAsset: null, // TODO: replace
-      resumeUrl: 'https://yourportfolio.com/resume/3d-design.pdf', // TODO: replace
+      heroImageAsset: null, 
+      resumeUrl: null,
       aboutFilesLine: 'A small set of 3D files showing form, materials, and lighting studies.',
       experienceIntro: 'A quick look at the work and interests behind my 3D projects.',
       certificatesIntro: 'Courses and credentials that support my 3D learning.',
       portfolioNote: 'This portfolio is organised by role, so each section shows only 3D work.',
-      skillsIntro: '3D skills focused on form, materials, light, and final renders.', // TODO: replace
+      skillsIntro: '3D skills focused on form, materials, light, and final renders.', 
       skillGroups: [
-        SkillGroup(
-          title: '3D workflow',
-          icon: Icons.view_in_ar_outlined,
-          items: [
-            SkillItem(name: 'Modeling'),
-            SkillItem(name: 'Materials'),
-            SkillItem(name: 'Lighting'),
-            SkillItem(name: 'Rendering'),
-          ],
-        ),
+        SkillGroup(title: 'Design tools', icon: Icons.palette_outlined, items: [
+  SkillItem(name: 'Blender'),
+  SkillItem(name: 'Figma'),
+  SkillItem(name: 'Canva'),
+]),
       ],
-      tools: ['Blender', 'Cycles', 'Eevee', 'PBR Shading', 'HDRI Lighting', 'UV Mapping', 'GLTF', 'Figma', 'Photoshop', 'Storyboarding'],
+      tools: ['Blender', 'Cycles', 'Eevee', 'PBR Shading', 'HDRI Lighting', 'UV Mapping', 'GLTF', 'Figma', 'Canva', 'Photoshop', 'Storyboarding'],
       focusItems: [
         FocusItem(
           category: 'ROLE FOCUS / 01',
@@ -458,66 +556,217 @@ class PortfolioContent {
           icon: Icons.view_in_ar_outlined,
         ),
       ],
-      certificateSlots: [
-        CertificateSlot(
-          id: '3d-modeling',
-          fileNumber: '01',
-          title: '3D modeling',
-          issuer: 'Add issuer',
-          date: 'Add completion date',
-          about: 'Add a short description of this certificate.',
-          whatILearned: 'Add what you learned.',
-          verifyUrl: null,
-          imageAsset: null,
-        ),
-      ],
-      aboutRoleLine: 'TODO: replace with 3D role line.', // TODO: replace
+      certificateSlots: [],
+      aboutRoleLine: '3D product designer using Blender for modeling, materials and lighting.',
     ),
   };
 
   static const List<ProjectItem> projects = [
-    ProjectItem(
-      id: 'pocket-planner',
-      fileNumber: '01',
-      roles: {PortfolioRole.flutter},
-      type: 'MOBILE APP',
-      title: 'Pocket Planner',
-      shortDescription: 'A calmer way to plan the day.',
-      idea: 'A sample Flutter concept for turning a busy to-do list into a focused daily plan.',
-      approach: 'Start with the daily view, then separate adding, prioritizing, and completing a task into small, reusable interactions.',
-      inside: 'Task list, planner view, and reusable Flutter UI patterns.',
-      visualKind: ProjectVisualKind.pocketPlanner,
-      githubUrl: 'https://github.com/yourname/pocket-planner', // TODO: replace
-      demoUrl: 'https://yourportfolio.com/demos/pocket-planner', // TODO: replace with live deployed demo URL
-      apkUrl: 'https://yourportfolio.com/downloads/pocket-planner.apk', // TODO: replace with APK download URL
-    ),
-    ProjectItem(
-      id: 'signal-bench',
-      fileNumber: '02',
-      roles: {PortfolioRole.ece},
-      type: 'LAB PROTOTYPE',
-      title: 'Signal Bench',
-      shortDescription: 'A compact interface for reading signals.',
-      idea: 'A sample ECE concept for turning raw sensor readings into a visual trace that is easier to inspect.',
-      approach: 'Organize the display around a waveform, an input configuration, and a compact readout for key measurements.',
-      inside: 'Signal display concept, circuit notes, and capture workflow.',
-      visualKind: ProjectVisualKind.signalBench,
-      githubUrl: 'https://github.com/yourname/signal-bench', // TODO: replace
-    ),
-    ProjectItem(
-      id: 'orbital-study',
-      fileNumber: '03',
-      roles: {PortfolioRole.threeD},
-      type: '3D CONCEPT',
-      title: 'Orbital Study',
-      shortDescription: 'A study of form, finish, and light.',
-      idea: 'A sample 3D concept exploring how shape, materials, and lighting give a mechanical object character.',
-      approach: 'Block out the silhouette first, then test matte and polished finishes under the same light setup.',
-      inside: 'Modeling studies, material tests, and final presentation views.',
-      visualKind: ProjectVisualKind.orbitalStudy,
-      mediaAssets: [], // TODO: add local image paths e.g. 'assets/images/orbital_1.png'
-      videoUrl: 'https://yourportfolio.com/demos/orbital-study.mp4', // TODO: replace with demonstration video URL
-    ),
+     ProjectItem(
+    id: 'voltra',
+    fileNumber: '01',
+    roles: {PortfolioRole.flutter, PortfolioRole.ece},
+    type: 'TEAM PROTOTYPE',
+    title: 'VOLTRA',
+    shortDescription: 'EV battery safety and range monitoring.',
+    idea: 'Warn riders about overheating risk early.',
+    approach: 'Team of 3, AI-assisted: ESP32 bench pack and Simulink scooter model feeding a FastAPI server.',
+    inside: 'Risk model, web and Flutter dashboards, range estimate.',
+    visualKind: ProjectVisualKind.signalBench,
+    githubUrl: 'https://github.com/rpdops/ev-scooter-sim',
+    demoUrl: 'https://rpdops.github.io/ev-scooter-sim/',
+    apkUrl: 'https://github.com/rpdops/ev-scooter-sim/releases/tag/v1.0.0',
+  ),
+  ProjectItem(
+    id: 'anubhuti',
+    fileNumber: '02',
+    roles: {PortfolioRole.flutter},
+    type: 'MOBILE APP',
+    title: 'Anubhuti',
+    shortDescription: 'An offline mindfulness journal.',
+    idea: 'A calm space to listen to nature sounds and write.',
+    approach: 'Built from scratch with Provider and Hive.',
+    inside: 'Looping ambiences, live theming, search and mood tags.',
+    visualKind: ProjectVisualKind.pocketPlanner,
+    githubUrl: 'https://github.com/Vineetagrawal2005/Anubhuti',
+    apkUrl: 'https://github.com/Vineetagrawal2005/Anubhuti/releases',
+  ),
+  ProjectItem(
+    id: 'lead-tracker',
+    fileNumber: '03',
+    roles: {PortfolioRole.flutter},
+    type: 'MOBILE APP',
+    title: 'Lead Tracker',
+    shortDescription: 'A small sales CRM (AI-assisted).',
+    idea: 'Keep sales leads and their status in one place.',
+    approach: 'Layered design: UI, Provider, services, storage and API.',
+    inside: 'Lead editing, status pipeline, filters, dashboard and tests.',
+    visualKind: ProjectVisualKind.pocketPlanner,
+    githubUrl: 'https://github.com/Vineetagrawal2005/Lead-Tracker-App',
+    apkUrl: 'https://github.com/Vineetagrawal2005/Lead-Tracker-App/releases/tag/v1.0',
+  ),
+  ProjectItem(
+    id: 'portfolio',
+    fileNumber: '04',
+    roles: {PortfolioRole.flutter},
+    type: 'WEB APP',
+    title: 'This Portfolio',
+    shortDescription: 'One portfolio, three roles.',
+    idea: 'Show software, ECE and 3D work separately.',
+    approach: 'A Flutter site that filters content by role.',
+    inside: 'Projects, skills, certificates and QR sharing.',
+    visualKind: ProjectVisualKind.pocketPlanner,
+    githubUrl: 'https://github.com/Vineetagrawal2005/VineetPortfolio',
+    demoUrl: 'https://vineetagrawal2005.github.io/VineetPortfolio/',
+  ),
+  ProjectItem(
+    id: 'risc-16',
+    fileNumber: '05',
+    roles: {PortfolioRole.ece},
+    type: 'FPGA DESIGN',
+    title: '16-bit RISC Processor',
+    shortDescription: 'A custom multicycle processor.',
+    idea: 'Build a compact processor and measure it.',
+    approach: 'Verilog with Moore FSM control, on ZedBoard.',
+    inside: '330 MHz, 475 LUTs, CPI 5.44 on test programs.',
+    visualKind: ProjectVisualKind.signalBench,
+    githubUrl: 'https://github.com/Vineetagrawal2005/RISC-16-PROCESSOR',
+  ),
+  ProjectItem(
+    id: 'risc-32',
+    fileNumber: '06',
+    roles: {PortfolioRole.ece},
+    type: 'FPGA DESIGN',
+    title: '32-bit RISC Processor',
+    shortDescription: 'A MIPS-I subset processor.',
+    idea: 'Compare a 32-bit design with the 16-bit one.',
+    approach: 'Multicycle Verilog design with a carry lookahead adder.',
+    inside: '368 MHz, 1044 LUTs, CPI 3.46 on test programs.',
+    visualKind: ProjectVisualKind.signalBench,
+    githubUrl: 'https://github.com/Vineetagrawal2005/32bitmriscperfomance',
+  ),
+  ProjectItem(
+    id: '5g-slicing',
+    fileNumber: '07',
+    roles: {PortfolioRole.ece},
+    type: 'NETWORK LAB',
+    title: 'Dynamic 5G Network Slicing',
+    shortDescription: 'Traffic profiles on a 5G testbed.',
+    idea: 'See how service types behave on a shared network.',
+    approach: 'Team of 3: rate, delay and loss profiles for five devices.',
+    inside: 'IEEE 5G Testbed, Kubernetes and iperf3.',
+    visualKind: ProjectVisualKind.signalBench,
+  ),
+  ProjectItem(
+    id: 'perfume',
+    fileNumber: '08',
+    roles: {PortfolioRole.threeD},
+    type: 'PRODUCT RENDER',
+    title: 'Agrawal Perfume',
+    shortDescription: 'Perfume bottle concepts.',
+    idea: 'Design a bottle and label for an imagined brand.',
+    approach: 'Explored a glowing blue glass look and a glossy black one.',
+    inside: 'Glass, liquid and label materials with studio lighting.',
+    visualKind: ProjectVisualKind.orbitalStudy,
+    mediaAssets: [
+      'assets/images/3d/perfume_blue.jpg',
+      'assets/images/3d/perfume_black.jpg',
+    ],
+  ),
+  ProjectItem(
+    id: 'chess',
+    fileNumber: '09',
+    roles: {PortfolioRole.threeD},
+    type: 'SCENE AND ANIMATION',
+    title: 'Metal Chess Set',
+    shortDescription: 'A chess set in a lounge.',
+    idea: 'Show metal pieces up close and in a room.',
+    approach: 'Gold and silver materials, then a furnished scene.',
+    inside: 'Close-up render, room render and animation.',
+    visualKind: ProjectVisualKind.orbitalStudy,
+    mediaAssets: [
+      'assets/images/3d/chess_closeup.jpg',
+      'assets/images/3d/chess_room.jpg',
+    ],
+    videoUrl: 'https://vineetagrawal2005.github.io/VineetPortfolio/assets/videos/chess_animation.mp4',
+  ),
+  ProjectItem(
+    id: 'ring',
+    fileNumber: '10',
+    roles: {PortfolioRole.threeD},
+    type: 'JEWELLERY RENDER',
+    title: 'Blue Stone Ring',
+    shortDescription: 'A gold ring on a display hand.',
+    idea: 'Present jewellery as it would look when worn.',
+    approach: 'Gold and gemstone materials with soft lighting.',
+    inside: 'Close-up product render.',
+    visualKind: ProjectVisualKind.orbitalStudy,
+    mediaAssets: [
+      'assets/images/3d/ring.jpg',
+    ],
+  ),
+  ProjectItem(
+    id: 'portal',
+    fileNumber: '11',
+    roles: {PortfolioRole.threeD},
+    type: 'ENVIRONMENT',
+    title: 'Neon Portal',
+    shortDescription: 'A portal lit in red and blue.',
+    idea: 'Create mood using coloured light.',
+    approach: 'Stone ring and steps with contrasting lights.',
+    inside: 'Environment render.',
+    visualKind: ProjectVisualKind.orbitalStudy,
+    mediaAssets: [
+      'assets/images/3d/portal.jpg',
+    ],
+  ),
+  ProjectItem(
+    id: 'cube',
+    fileNumber: '12',
+    roles: {PortfolioRole.threeD},
+    type: 'PRODUCT RENDER',
+    title: 'Puzzle Cube',
+    shortDescription: 'A cube on a polished table.',
+    idea: 'Practise clean reflections.',
+    approach: 'Glossy plastic and wood materials.',
+    inside: 'Single render.',
+    visualKind: ProjectVisualKind.orbitalStudy,
+    mediaAssets: [
+      'assets/images/3d/cube.jpg',
+    ],
+  ),
+  ProjectItem(
+    id: 'bird',
+    fileNumber: '13',
+    roles: {PortfolioRole.threeD},
+    type: 'CHARACTER',
+    title: 'Cartoon Bird',
+    shortDescription: 'A simple, bright character.',
+    idea: 'Make a character from basic shapes.',
+    approach: 'Smooth modeling with bold colours.',
+    inside: 'Character render.',
+    visualKind: ProjectVisualKind.orbitalStudy,
+    mediaAssets: [
+      'assets/images/3d/bird.jpg',
+    ],
+  ),
+  ProjectItem(
+    id: 'coffee',
+    fileNumber: '14',
+    roles: {PortfolioRole.threeD},
+    type: 'PRODUCT RENDER',
+    title: 'Coffee Cup',
+    shortDescription: 'A cup with floating beans.',
+    idea: 'Make a still product feel lively.',
+    approach: 'Ceramic and foam materials with scattered beans.',
+    inside: 'Single render.',
+    visualKind: ProjectVisualKind.orbitalStudy,
+    mediaAssets: [
+      'assets/images/3d/coffee.jpg',
+    ],
+  ),
+  // Keep your 3D item only after you swap in a real project,
+  // and set videoUrl to null until you have a real video
   ];
 
   static List<ProjectItem> projectsFor(PortfolioRole role) =>

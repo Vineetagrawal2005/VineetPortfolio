@@ -28,7 +28,10 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/images/
+    - assets/images/certificates/
+    - assets/images/3d/
+    - assets/images/profile.jpg
+    - assets/videos/chess_animation.mp4
   fonts:
     - family: Inter
       fonts:

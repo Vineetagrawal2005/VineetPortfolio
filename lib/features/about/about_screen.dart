@@ -25,7 +25,7 @@ class AboutScreen extends StatelessWidget {
           final w = c.maxWidth;
           final isMobile = w < 860;
           final intro = _IntroPanel(role: role, content: content, isMobile: isMobile);
-          final cards = _InfoCards(accent: accent, roleLine: content.aboutRoleLine);
+          final cards = _InfoCards( role: role,accent: accent, roleLine: content.aboutRoleLine);
 
           if (isMobile) {
             return Column(
@@ -82,10 +82,14 @@ class _IntroPanel extends StatelessWidget {
                 height: isMobile ? 72 : 88,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: accent.withValues(alpha: 0.14),
-                  border: Border.all(color: p.glassBorder),
+                  border: Border.all(color: accent, width: 2),
+                   image: const DecorationImage(
+      image: AssetImage('assets/images/profile.jpg'),
+      fit: BoxFit.cover,
+      alignment: Alignment(0, -0.3),
+    ),
                 ),
-                child: Icon(Icons.person_outline, size: isMobile ? 34 : 40, color: accent),
+                
               ),
               const SizedBox(width: 16),
               Expanded(
@@ -155,7 +159,8 @@ class _IntroPanel extends StatelessWidget {
 }
 
 class _InfoCards extends StatelessWidget {
-  const _InfoCards({required this.accent, required this.roleLine});
+  const _InfoCards({required this.role,required this.accent, required this.roleLine});
+  final PortfolioRole role;
   final Color accent;
   final String roleLine;
 
@@ -174,14 +179,18 @@ class _InfoCards extends StatelessWidget {
         const _InfoCardStatic(
           icon: Icons.school_outlined,
           title: 'Education',
-          body: 'B.Tech in Electronics & Communication Engineering\nIIIT Naya Raipur', // TODO: replace
+          body: 'B.Tech in Electronics & Communication Engineering\nIIIT Naya Raipur', 
         ),
         const SizedBox(height: 16),
-        const _InfoCardStatic(
-          icon: Icons.track_changes_outlined,
-          title: "What I'm looking for",
-          body: 'A Software Development Engineer (SDE) role.',
-        ),
+        _InfoCardStatic(
+  icon: Icons.track_changes_outlined,
+  title: "What I'm looking for",
+  body: switch (role) {
+    PortfolioRole.flutter => 'A Software Development Engineer (SDE) or Flutter internship.',
+    PortfolioRole.ece => 'An internship in VLSI, embedded or hardware roles.',
+    PortfolioRole.threeD => '3D product design and rendering work.',
+  },
+),
       ],
     );
   }
